@@ -127,3 +127,8 @@
 .wa:hover { transform: scale(1.1); }
 @keyframes wa-ring { 0% { box-shadow: 0 0 0 0 rgba(31,170,83,.6); } 70%, 100% { box-shadow: 0 0 0 16px rgba(31,170,83,0); } }
 @media (max-width: 860px) { .wa { left: auto; right: 14px; bottom: 90px; width: 52px; height: 52px; } }
+
+/* hero starts at the left edge, in line with the logo */
+.chero .container, .quote-bar-wrap .container { width: auto; max-width: none; margin-inline: 0; padding-inline: clamp(20px, 3.5vw, 56px); }
+/* keep the WhatsApp button in the margin, clear of the left-aligned content */
+@media (min-width: 861px) { .wa { left: 4px; width: 42px; height: 42px; } .wa svg { width: 24px; height: 24px; } }
