@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail } from 'lucide-react';
 import { Logo } from './Header.jsx';
 import { config } from '../config.js';
 import { services } from '../data.js';
@@ -33,7 +33,6 @@ export default function Footer() {
             <h4>Get in touch</h4>
             <a href={`tel:${config.phoneLink}`} style={{ display: 'flex', gap: 10 }}><Phone size={18} /> {config.phone}</a>
             <a href={`mailto:${config.email}`} style={{ display: 'flex', gap: 10 }}><Mail size={18} /> {config.email}</a>
-            <span style={{ display: 'flex', gap: 10, fontSize: '.95rem' }}><MapPin size={18} style={{ flex: 'none', marginTop: 4 }} /> {config.address}</span>
           </div>
         </div>
         <div className="legal">

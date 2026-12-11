@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { PageHero } from '../components/Sections.jsx';
 import { config } from '../config.js';
@@ -8,7 +8,6 @@ export default function Contact() {
   const rows = [
     [Phone, 'Call us', config.phone, `tel:${config.phoneLink}`],
     [Mail, 'Email us', config.email, `mailto:${config.email}`],
-    [MapPin, 'Visit us', config.address],
     [Clock, 'Opening hours', config.hours],
   ];
 

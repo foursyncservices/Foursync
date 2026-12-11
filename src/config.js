@@ -10,7 +10,6 @@ export const config = {
   phone: '+91 99859 29391',
   phoneLink: '+919985929391',
   email: 'info@foursync.in',
-  address: '120 Market Street, Suite 4, Your City',
   hours: 'Mon–Sat, 7:00 am – 8:00 pm',
   // Shown in the top bar. PLACEHOLDER offer — set a real one, or '' to hide it.
   offer: 'New clients: 10% off your first service',

@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, BadgeCheck, Clock, ShieldCheck, Users, Zap, Star, Check, Award, Building2, CalendarCheck,
+  ArrowRight, BadgeCheck, Clock, ShieldCheck, Users, Zap, Check, Award, CalendarCheck,
 } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
-import HeroShow from '../components/HeroShow.jsx';
+import CineHero from '../components/CineHero.jsx';
 import { Testimonials, Faq, CtaBand } from '../components/Sections.jsx';
 import { services, stats, steps } from '../data.js';
 import { px, photos, serviceImages, industries } from '../images.js';
-import { Glint, CountUp, Ticker } from '../components/Effects.jsx';
+import { CountUp, Ticker } from '../components/Effects.jsx';
 import Estimator from '../components/Estimator.jsx';
-import { StoryScroll, Statement, Tilt, HeroFx } from '../components/Cinema.jsx';
+import { StoryScroll, Statement, Tilt } from '../components/Cinema.jsx';
 
 function QuoteBar() {
   const nav = useNavigate();
@@ -84,47 +84,7 @@ const scenes = [
 export default function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="hero">
-        <Glint />
-        <HeroFx />
-        <div className="container hero-grid">
-          <div>
-            <span className="pill-live"><span className="dot" /> Crews available this week</span>
-            <h1>
-              Your property,{' '}
-              <span className="hl">
-                fully looked after.
-                <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C60 2 140 2 298 8" stroke="#d4a647" strokeWidth="5" strokeLinecap="round" fill="none" opacity=".55" /></svg>
-              </span>
-            </h1>
-            <p className="lead">
-              Pest management, landscaping, MEP and engineering, valet, events and catering, all under one roof. One trusted partner, one simple invoice, and nothing left for you to chase.
-            </p>
-            <div className="hero-cta">
-              <Link to="/book" className="btn btn-primary btn-lg">Book a service <ArrowRight size={18} /></Link>
-              <Link to="/services" className="btn btn-ghost btn-lg">Explore services</Link>
-            </div>
-            <div className="checks-row">
-              <span><BadgeCheck size={19} /> Fully insured</span>
-              <span><ShieldCheck size={19} /> Background-checked crews</span>
-              <span><Award size={19} /> Licensed specialists</span>
-            </div>
-          </div>
-
-          <div className="hero-media">
-            <HeroShow />
-            <div className="float f1">
-              <div className="ic"><Star size={22} fill="currentColor" strokeWidth={0} /></div>
-              <div><b>4.9 / 5</b><small>from 300+ client reviews</small></div>
-            </div>
-            <div className="float f2">
-              <div className="ic"><Building2 size={22} /></div>
-              <div><b>500+ businesses</b><small>trust FourSync</small></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CineHero />
 
       <QuoteBar />
 
@@ -153,37 +113,35 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="section">
+      <section className="section dark-services">
         <div className="container">
           <Reveal className="section-head center">
             <span className="eyebrow">What we do</span>
             <h2>Six services. <span className="hl">One team behind them.</span></h2>
             <p className="lead">From pest control and landscaping to engineering, valet, events and catering, you get one trusted partner and one simple invoice.</p>
           </Reveal>
-          <Tilt className="svc-grid">
+          <div className="bento">
             {services.map((s, i) => {
               const Ico = s.icon;
               return (
-                <Reveal key={s.id} delay={(i % 4) * 0.08} as={Link} to={`/book?service=${s.id}`} className="scard">
-                  <div className="img">
-                    <img src={px(serviceImages[s.id], 600)} alt={s.title} loading="lazy" />
-                    <span className="tagx">{s.tag}</span>
-                    <span className="badge"><Ico size={24} /></span>
-                  </div>
-                  <div className="body">
+                <Reveal key={s.id} delay={(i % 2) * 0.12} as={Link} to={`/book?service=${s.id}`} className="bcard">
+                  <img src={px(serviceImages[s.id], 960)} alt={s.title} loading="lazy" />
+                  <span className="bnum">0{i + 1}</span>
+                  <div className="bbody">
+                    <span className="bicon"><Ico size={26} /></span>
                     <h3>{s.title}</h3>
                     <p>{s.short}</p>
-                    <ul className="subs" aria-label={`${s.title} services`}>
-                      {s.items.map((it) => <li key={it}>{it}</li>)}
-                    </ul>
-                    <span className="arrow-link">Book now <ArrowRight size={16} /></span>
+                    <div className="bmore">
+                      <ul aria-label={`${s.title} services`}>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                    </div>
+                    <span className="bgo">Book now <ArrowRight size={16} /></span>
                   </div>
                 </Reveal>
               );
             })}
-          </Tilt>
+          </div>
           <div className="center" style={{ marginTop: 48 }}>
-            <Link to="/services" className="btn btn-navy btn-lg">See all service details <ArrowRight size={18} /></Link>
+            <Link to="/services" className="btn btn-primary btn-lg">See all service details <ArrowRight size={18} /></Link>
           </div>
         </div>
       </section>
