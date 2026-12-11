@@ -39,7 +39,7 @@ export function Privacy() {
         <li>The services you need, how often, your preferred date and time</li>
         <li>Anything you write in the notes box</li>
       </ul>
-      <p>If you call or email us, we also receive what you tell us. Please do not send ID numbers, bank details or other sensitive information through the website.</p>
+      <p>If you call, email or message us on WhatsApp, we also receive what you tell us; WhatsApp handles those chats under its own privacy policy. Please do not send ID numbers, bank details or other sensitive information through the website.</p>
 
       <h2>How we use it</h2>
       <ul>

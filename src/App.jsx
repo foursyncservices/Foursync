@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import BookFab from './components/BookFab.jsx';
+import WhatsApp from './components/WhatsApp.jsx';
 import { ScrollProgress } from './components/Effects.jsx';
 import { SmoothScroll, HeadingReveals, scrollTop } from './components/Motion.jsx';
 import Home from './pages/Home.jsx';
@@ -52,6 +53,7 @@ export default function App() {
       </main>
       <Footer />
       <BookFab />
+      <WhatsApp />
       <HeadingReveals routeKey={pathname} />
     </>
   );

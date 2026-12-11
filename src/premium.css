@@ -121,3 +121,9 @@
 .footer .legal span { display: inline-flex; flex-wrap: wrap; gap: 18px; }
 .footer .legal a { display: inline; margin: 0; }
 .footer .legal a:hover { color: var(--sun); }
+
+/* ---------- WhatsApp button ---------- */
+.wa { position: fixed; left: 20px; bottom: 24px; z-index: 56; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #1faa53; color: #fff; box-shadow: 0 14px 30px -10px rgba(0,0,0,.5); transition: transform .2s; animation: wa-ring 2.8s ease-out 2s infinite; }
+.wa:hover { transform: scale(1.1); }
+@keyframes wa-ring { 0% { box-shadow: 0 0 0 0 rgba(31,170,83,.6); } 70%, 100% { box-shadow: 0 0 0 16px rgba(31,170,83,0); } }
+@media (max-width: 860px) { .wa { left: auto; right: 14px; bottom: 90px; width: 52px; height: 52px; } }
