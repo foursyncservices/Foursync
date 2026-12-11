@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, Send, Clock, ShieldCheck, Phone } from 'lucide-react';
 import { PageHero } from '../components/Sections.jsx';
 import { services } from '../data.js';
@@ -201,7 +201,7 @@ export default function Book() {
             <button className="btn btn-primary btn-lg" style={{ width: '100%' }} disabled={sending}>
               {sending ? 'Sending…' : <>Send booking request <Send size={18} /></>}
             </button>
-            <p className="fine">Free quote. No payment now. Your details are only used to respond to this request.</p>
+            <p className="fine">Free quote. No payment now. By sending this form you agree to our <Link to="/terms">Terms of Use</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>
           </form>
 
           <aside className="side">

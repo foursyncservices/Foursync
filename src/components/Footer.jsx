@@ -37,6 +37,7 @@ export default function Footer() {
         </div>
         <div className="legal">
           <span>© {new Date().getFullYear()} {config.brand}. All rights reserved.</span>
+          <span><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Use</Link></span>
           <span>{config.hours}</span>
         </div>
       </div>

@@ -11,6 +11,7 @@ import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import Book from './pages/Book.jsx';
 import ThankYou from './pages/ThankYou.jsx';
+import { Privacy, Terms } from './pages/Legal.jsx';
 
 const TITLES = {
   '/': 'FourSync Services – Pest Management, Landscaping, MEP, Valet, Events & Catering',
@@ -19,6 +20,8 @@ const TITLES = {
   '/contact': 'Contact – FourSync Services',
   '/book': 'Book a Service – FourSync Services',
   '/thanks': 'Request received – FourSync Services',
+  '/privacy': 'Privacy Policy – FourSync Services',
+  '/terms': 'Terms of Use – FourSync Services',
 };
 
 export default function App() {
@@ -42,6 +45,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/book" element={<Book />} />
           <Route path="/thanks" element={<ThankYou />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
