@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from 'react';
+import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -12,8 +12,6 @@ import Contact from './pages/Contact.jsx';
 import Book from './pages/Book.jsx';
 import ThankYou from './pages/ThankYou.jsx';
 
-const Admin = lazy(() => import('./admin/Admin.jsx'));
-
 const TITLES = {
   '/': 'FourSync Services – Pest Management, Landscaping, MEP, Valet, Events & Catering',
   '/services': 'Services – FourSync Services',
@@ -24,19 +22,6 @@ const TITLES = {
 };
 
 export default function App() {
-  const { pathname } = useLocation();
-  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
-  if (isAdmin) {
-    return (
-      <Suspense fallback={null}>
-        <Routes><Route path="/admin/*" element={<Admin />} /></Routes>
-      </Suspense>
-    );
-  }
-  return <Site />;
-}
-
-function Site() {
   const { pathname } = useLocation();
 
   useEffect(() => {

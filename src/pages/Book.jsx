@@ -4,7 +4,6 @@ import { Check, Send, Clock, ShieldCheck, Phone } from 'lucide-react';
 import { PageHero } from '../components/Sections.jsx';
 import { services } from '../data.js';
 import { config } from '../config.js';
-import { live } from '../site.js';
 
 const FREQ = ['One-time', 'Daily', 'Weekly', 'Fortnightly', 'Monthly', 'Not sure yet'];
 const TIMES = ['Morning (7–11 am)', 'Afternoon (11 am–4 pm)', 'Evening (4–9 pm)', 'Overnight', 'Weekend', 'Flexible'];
@@ -52,19 +51,6 @@ export default function Book() {
     return !Object.keys(e).length;
   };
 
-  const emailAlert = (data, names) => fetch(`https://formsubmit.co/ajax/${encodeURIComponent(config.BOOKING_EMAIL)}`, {
-    method: 'POST',
-    keepalive: true,
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      ...data,
-      _subject: `New booking request – ${v.company} (${names})`,
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: v.email,
-    }),
-  });
-
   const submit = async (ev) => {
     ev.preventDefault();
     setFail('');
@@ -94,25 +80,6 @@ export default function Book() {
       Notes: v.notes || '—',
     };
 
-    // With the backend running, the request is saved for the admin panel.
-    if (live.api) {
-      setSending(true);
-      try {
-        const res = await fetch('/api/bookings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...v, services: chosen.map((s) => ({ id: s.id, items: subs[s.id] || [] })) }),
-        });
-        if (!res.ok) throw new Error('send failed');
-        emailAlert(data, names).catch(() => {}); // the request is already saved
-        nav('/thanks');
-      } catch {
-        setFail(`Sorry, we couldn’t send your request. Please try again or call us on ${config.phone}.`);
-        setSending(false);
-      }
-      return;
-    }
-
     const inbox = (config.BOOKING_EMAIL || '').trim();
     // Inbox not configured yet: open the visitor's mail app so no request is lost.
     if (!inbox || /@example\.com$/i.test(inbox)) {
@@ -123,7 +90,17 @@ export default function Book() {
 
     setSending(true);
     try {
-      const res = await emailAlert(data, names);
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          _subject: `New booking request – ${v.company} (${names})`,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: v.email,
+        }),
+      });
       const json = await res.json();
       if (!(json.success === true || json.success === 'true')) throw new Error(json.message || 'send failed');
       nav('/thanks');
