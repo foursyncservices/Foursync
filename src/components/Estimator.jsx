@@ -7,7 +7,7 @@ import { frequencies, estimate, inr } from '../pricing.js';
 const PRESETS = [1000, 5000, 15000, 40000];
 
 export default function Estimator() {
-  const [service, setService] = useState('pest-management');
+  const [service, setService] = useState(services[0].id);
   const [size, setSize] = useState(5000);
   const [freq, setFreq] = useState('One-time');
 

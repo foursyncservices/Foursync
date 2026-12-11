@@ -4,8 +4,9 @@ import {
   ArrowRight, BadgeCheck, Clock, ShieldCheck, Users, Zap, Star, Check, Award, Building2, CalendarCheck,
 } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
+import HeroShow from '../components/HeroShow.jsx';
 import { Testimonials, Faq, CtaBand } from '../components/Sections.jsx';
-import { services, stats } from '../data.js';
+import { services, stats, steps } from '../data.js';
 import { px, photos, serviceImages, industries } from '../images.js';
 import { Glint, CountUp, Ticker } from '../components/Effects.jsx';
 import Estimator from '../components/Estimator.jsx';
@@ -13,7 +14,7 @@ import { StoryScroll, Statement, Tilt, HeroFx } from '../components/Cinema.jsx';
 
 function QuoteBar() {
   const nav = useNavigate();
-  const [service, setService] = useState('pest-management');
+  const [service, setService] = useState(services[0].id);
   const [size, setSize] = useState('');
   const [date, setDate] = useState('');
 
@@ -112,7 +113,7 @@ export default function Home() {
           </div>
 
           <div className="hero-media">
-            <img className="photo" src={px(photos.hero, 1100)} alt="FourSync team in uniform arriving on site" fetchpriority="high" decoding="async" />
+            <HeroShow />
             <div className="float f1">
               <div className="ic"><Star size={22} fill="currentColor" strokeWidth={0} /></div>
               <div><b>4.9 / 5</b><small>from 300+ client reviews</small></div>
@@ -188,6 +189,29 @@ export default function Home() {
       </section>
 
       <Ticker />
+
+      {/* HOW BOOKING WORKS */}
+      <section className="section how">
+        <div className="container">
+          <Reveal className="section-head center">
+            <span className="eyebrow">Booking is easy</span>
+            <h2>Three steps to <span className="hl">a job well done.</span></h2>
+          </Reveal>
+          <div className="process">
+            <Reveal as="span" className="how-line" aria-hidden="true" />
+            {steps.map((s, i) => (
+              <Reveal key={s.title} delay={0.3 + i * 0.35} className="pstep">
+                <div className="num">{i + 1}</div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          <div className="center" style={{ marginTop: 40 }}>
+            <Link to="/book" className="btn btn-primary btn-lg">Start my booking <ArrowRight size={18} /></Link>
+          </div>
+        </div>
+      </section>
 
       {/* ESTIMATOR */}
       <section className="section est-section">

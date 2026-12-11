@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { services } from '../data.js';
 
 // Soft bands of light that sweep across the hero, like sun glinting off a window.
 export function Glint() {
@@ -63,10 +64,9 @@ export function CountUp({ value, duration = 1600 }) {
 }
 
 // Big kinetic text strip. Duplicated once so the loop is seamless.
-const WORDS = ['Pest Management', 'Landscape & Gardening', 'MEP & Engineering', 'Valet Services', 'Event Management', 'Catering & Hospitality'];
 export function Ticker() {
-  const row = WORDS.map((w, i) => (
-    <span key={w} className={i % 2 ? 'out' : ''}>{w}<i /></span>
+  const row = services.map((s, i) => (
+    <span key={s.id} className={i % 2 ? 'out' : ''}>{s.title}<i /></span>
   ));
   return (
     <div className="ticker" aria-hidden="true">
