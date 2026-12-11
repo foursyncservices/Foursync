@@ -6,10 +6,10 @@
 // once and every later booking arrives as a normal email.
 export const config = {
   brand: 'FourSync Services',
-  BOOKING_EMAIL: 'bookings@example.com', // <-- REPLACE with the agency's real email
-  phone: '+91 xxxxx xxxxx',
-  phoneLink: '+91xxxxxxxxxx',
-  email: 'hello@foursync.example',
+  BOOKING_EMAIL: 'info@foursync.in',
+  phone: '+91 99859 29391',
+  phoneLink: '+919985929391',
+  email: 'info@foursync.in',
   address: '120 Market Street, Suite 4, Your City',
   hours: 'Mon–Sat, 7:00 am – 8:00 pm',
   // Shown in the top bar. PLACEHOLDER offer — set a real one, or '' to hide it.

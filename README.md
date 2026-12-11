@@ -12,27 +12,28 @@ The admin panel is at http://localhost:5173/admin.
 Without `DATABASE_URL`, data is kept in `server/.data` (embedded Postgres). Only one
 program can use it at a time, so stop the server before running `create-admin`.
 
-## Putting it online
+## Putting it online (Vercel)
 
-The admin panel needs the Node server and a PostgreSQL database. A static host alone
-(the current `vercel.json` / `_redirects` setup) shows the website but not the admin,
-and bookings keep going by email as before.
+1. Import the GitHub repository into Vercel. The website builds as a Vite project and
+   the backend runs from `api/index.js`.
+2. In the Vercel project, add a Postgres database (Storage, then Neon). Check that a
+   `DATABASE_URL` setting now exists, then redeploy.
+3. Create the first admin once, from your computer, using that same connection string:
 
-On a Node host: `npm install`, `npm run build`, `npm start`, with these settings:
+       $env:DATABASE_URL="paste the connection string"
+       npm run create-admin
+       Remove-Item Env:DATABASE_URL
 
-| Setting        | Value                                  |
-| -------------- | -------------------------------------- |
-| `DATABASE_URL` | PostgreSQL connection string           |
-| `NODE_ENV`     | `production` (HTTPS-only sign-in cookie) |
-| `TRUST_PROXY`  | `1` if the host sits behind a proxy    |
-| `PORT`         | usually set by the host                |
+4. Add `foursync.in` under the project's Domains and copy the records Vercel shows
+   into GoDaddy DNS. Leave the MX and TXT records alone, or email stops working.
+5. Send one test booking. FormSubmit emails info@foursync.in an activation link the
+   first time; click it once.
 
-Run `npm run create-admin` once with the same `DATABASE_URL`.
+Until the database is set up, the website still works and bookings go by email.
 
 ## Not built yet
 
 - Photo uploads
 - Editing page headlines and the About page text
 - Preview before publishing, and restoring earlier versions
-- Email alerts for new bookings
 - Daily backups (use the database host's backups)

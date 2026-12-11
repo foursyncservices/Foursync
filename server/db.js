@@ -67,9 +67,10 @@ create table if not exists audit_log (
 async function connect() {
   if (process.env.DATABASE_URL) {
     const { default: pg } = await import('pg');
-    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 });
     return { query: async (q, p) => (await pool.query(q, p)).rows, exec: (q) => pool.query(q) };
   }
+  if (process.env.VERCEL) throw new Error('DATABASE_URL is not set.'); // Vercel has no lasting disk
   const { PGlite } = await import('@electric-sql/pglite');
   const dir = process.env.DATA_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '.data');
   const lite = new PGlite(dir);
@@ -82,7 +83,7 @@ async function seed(db) {
   if (!n) {
     for (const [i, s] of services.entries()) {
       await db.query(
-        'insert into services (id,title,tag,short,items,price,position) values ($1,$2,$3,$4,$5,$6,$7)',
+        'insert into services (id,title,tag,short,items,price,position) values ($1,$2,$3,$4,$5,$6,$7) on conflict (id) do nothing',
         [s.id, s.title, s.tag, s.short, JSON.stringify(s.items), JSON.stringify(pricing[s.id]), i],
       );
     }

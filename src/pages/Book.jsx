@@ -52,6 +52,19 @@ export default function Book() {
     return !Object.keys(e).length;
   };
 
+  const emailAlert = (data, names) => fetch(`https://formsubmit.co/ajax/${encodeURIComponent(config.BOOKING_EMAIL)}`, {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      ...data,
+      _subject: `New booking request – ${v.company} (${names})`,
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: v.email,
+    }),
+  });
+
   const submit = async (ev) => {
     ev.preventDefault();
     setFail('');
@@ -91,6 +104,7 @@ export default function Book() {
           body: JSON.stringify({ ...v, services: chosen.map((s) => ({ id: s.id, items: subs[s.id] || [] })) }),
         });
         if (!res.ok) throw new Error('send failed');
+        emailAlert(data, names).catch(() => {}); // the request is already saved
         nav('/thanks');
       } catch {
         setFail(`Sorry, we couldn’t send your request. Please try again or call us on ${config.phone}.`);
@@ -109,17 +123,7 @@ export default function Book() {
 
     setSending(true);
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          _subject: `New booking request – ${v.company} (${names})`,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: v.email,
-        }),
-      });
+      const res = await emailAlert(data, names);
       const json = await res.json();
       if (!(json.success === true || json.success === 'true')) throw new Error(json.message || 'send failed');
       nav('/thanks');

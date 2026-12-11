@@ -80,7 +80,7 @@ const serviceText = (s) => s.map((x) => `${x.title}: ${x.items.join(', ') || 'no
 export function createApp(db) {
   const app = express();
   app.disable('x-powered-by');
-  if (process.env.TRUST_PROXY) app.set('trust proxy', 1);
+  if (process.env.TRUST_PROXY || process.env.VERCEL) app.set('trust proxy', 1);
 
   const api = express.Router();
   // Express 4 does not catch rejected promises by itself.
